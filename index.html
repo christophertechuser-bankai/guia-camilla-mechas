@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Atendimento — Mechas Plex · Werner Coiffeur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #c0392b;
+    --accent-light: #e74c3c;
+    --bg-dark: #1a1a1a;
+    --bg-mid: #2b2b2b;
+    --card-dark: #2a2a2a;
+    --card-light: #333333;
+    --text: #f2f0ed;
+    --text-muted: #999;
+    --text-dim: #777;
+    --success: #7ab882;
+    --warning: #d4b95c;
+    --border: #3a3a3a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: linear-gradient(135deg, #111 0%, var(--bg-dark) 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 2rem 1.5rem 1.8rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+  .site-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .site-header .campaign-badge {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.35rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── Container ── */
+  .container { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
+
+  /* ── Pipeline tracker ── */
+  .pipeline {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--card-dark);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .pipeline-stage {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    padding: 0.6rem 0.25rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .pipeline-stage:hover { background: rgba(192, 57, 43, 0.1); }
+  .pipeline-stage.active { background: var(--accent); }
+  .pipeline-stage .stage-num {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.15rem;
+  }
+  .pipeline-stage.active .stage-num { color: rgba(255,255,255,0.7); }
+  .pipeline-stage .stage-name {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pipeline-stage.active .stage-name { color: #fff; }
+
+  /* ── Section ── */
+  .section { margin-bottom: 1.5rem; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--card-dark);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+  }
+  .section-header:hover { background: var(--card-light); }
+  .section-header.open { border-radius: 12px 12px 0 0; border-bottom-color: transparent; }
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: #fff;
+    font-weight: 700;
+  }
+  .section-title {
+    flex: 1;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .section-chevron {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    transition: transform 0.25s;
+  }
+  .section-header.open .section-chevron { transform: rotate(180deg); }
+  .section-body {
+    display: none;
+    padding: 1.25rem;
+    background: var(--card-dark);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+  }
+  .section-body.open { display: block; }
+
+  /* ── Script cards ── */
+  .script-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+  .script-card:last-child { margin-bottom: 0; }
+  .script-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    padding-right: 4.5rem;
+  }
+  .script-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-line;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .copy-btn.copied { background: var(--success); color: #fff; border-color: var(--success); }
+
+  /* ── Info blocks ── */
+  .info-box {
+    background: var(--bg-dark);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+  }
+  .info-box.success { border-left-color: var(--success); }
+  .info-box.warning { border-left-color: var(--warning); }
+  .info-box strong { color: var(--text); }
+  .info-box p { color: var(--text-muted); margin-top: 0.25rem; font-size: 0.82rem; }
+
+  /* ── Funnel steps ── */
+  .funnel-step {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-dark);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .funnel-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .funnel-content { flex: 1; }
+  .funnel-content strong { display: block; font-size: 0.85rem; margin-bottom: 0.15rem; }
+  .funnel-content span { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── Objection cards ── */
+  .objection-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .objection-q {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    background: rgba(192, 57, 43, 0.08);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .objection-q::before {
+    content: 'CLIENTE';
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .objection-a {
+    padding: 0.75rem 1rem;
+    position: relative;
+  }
+  .objection-a .script-text { font-size: 0.85rem; }
+
+  /* ── Golden rules ── */
+  .rule-card {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.75rem 1rem;
+    background: var(--bg-dark);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+  .rule-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .rule-card strong { display: block; font-size: 0.85rem; }
+  .rule-card span { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── Quick-info bar ── */
+  .quick-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .quick-info-item {
+    background: var(--card-dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+  .quick-info-item .val {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-light);
+  }
+  .quick-info-item .label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 0.15rem;
+  }
+
+  /* ── Footer ── */
+  .site-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 500px) {
+    .site-header h2 { font-size: 1.4rem; }
+    .pipeline-stage .stage-name { font-size: 0.6rem; }
+    .container { padding: 1rem 0.75rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="site-header">
+  <h1>Guia de Atendimento</h1>
+  <h2>WERNER COIFFEUR</h2>
+  <div class="campaign-badge">Mechas Plex + Finalização · Ago 2026</div>
+</header>
+
+<div class="container">
+
+  <!-- ═══════ QUICK INFO ═══════ -->
+  <div class="quick-info">
+    <div class="quick-info-item">
+      <div class="val">R$ 750</div>
+      <div class="label">Preço campanha</div>
+    </div>
+    <div class="quick-info-item">
+      <div class="val">7–15 Ago</div>
+      <div class="label">Período</div>
+    </div>
+    <div class="quick-info-item">
+      <div class="val">25 vagas</div>
+      <div class="label">Disponíveis</div>
+    </div>
+    <div class="quick-info-item">
+      <div class="val">MECHAS</div>
+      <div class="label">Palavra-chave</div>
+    </div>
+  </div>
+
+  <!-- ═══════ PIPELINE TRACKER ═══════ -->
+  <div class="pipeline" id="pipeline">
+    <div class="pipeline-stage active" data-target="sec-contato">
+      <span class="stage-num">01</span>
+      <span class="stage-name">Contato</span>
+    </div>
+    <div class="pipeline-stage" data-target="sec-detalhes">
+      <span class="stage-num">02</span>
+      <span class="stage-name">Detalhes</span>
+    </div>
+    <div class="pipeline-stage" data-target="sec-confirmacao">
+      <span class="stage-num">03</span>
+      <span class="stage-name">Confirmação</span>
+    </div>
+    <div class="pipeline-stage" data-target="sec-pos">
+      <span class="stage-num">04</span>
+      <span class="stage-name">Pós-agend.</span>
+    </div>
+  </div>
+
+  <!-- ═══════ 1. FUNIL COMPLETO ═══════ -->
+  <div class="section">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <div class="section-icon">1</div>
+      <div class="section-title">Funil Completo</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body open">
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;">Jornada completa do lead, do anúncio até o serviço. Você entra no passo 3.</p>
+      <div class="funnel-step">
+        <div class="funnel-num">1</div>
+        <div class="funnel-content">
+          <strong>Anúncio Meta Ads</strong>
+          <span>Lead vê o anúncio de Mechas Plex no Instagram/Facebook.</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">2</div>
+        <div class="funnel-content">
+          <strong>ManyChat (DM automática)</strong>
+          <span>Recebe detalhes do serviço, preço e escolhe a unidade Ipanema. Recebe o link do seu WhatsApp.</span>
+        </div>
+      </div>
+      <div class="funnel-step" style="border-color:var(--accent); border-width:2px;">
+        <div class="funnel-num" style="background:var(--accent); transform:scale(1.15);">3</div>
+        <div class="funnel-content">
+          <strong style="color:var(--accent-light);">WhatsApp Camilla (você!)</strong>
+          <span>Lead chega dizendo MECHAS. Você acolhe, confirma interesse, agenda.</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">4</div>
+        <div class="funnel-content">
+          <strong>Agendamento confirmado</strong>
+          <span>Data, horário e endereço confirmados. Lead sabe o que esperar.</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">5</div>
+        <div class="funnel-content">
+          <strong>Confirmação (véspera)</strong>
+          <span>Lembrete 1 dia antes com data, horário e endereço.</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">6</div>
+        <div class="funnel-content">
+          <strong>Lembrete no dia</strong>
+          <span>Mensagem curta no dia do atendimento.</span>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">7</div>
+        <div class="funnel-content">
+          <strong>Serviço realizado</strong>
+          <span>Mechas Plex + Finalização com a equipe do Marcio Guadagno.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 2. PRIMEIRO CONTATO ═══════ -->
+  <div class="section" id="sec-contato">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">2</div>
+      <div class="section-title">Primeiro Contato</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>Responda em até 5 minutos.</strong>
+        <p>O lead acabou de ver o anúncio e escolheu Ipanema. A intenção está quente agora.</p>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Mensagem de abertura</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Oi, [nome]! Tudo bem? 😊
+Que bom que você se interessou pelas Mechas Plex!
+Eu sou a Camilla, do Werner Coiffeur em Ipanema. Vou te ajudar a agendar seu horário com a equipe do Marcio Guadagno.
+Posso te passar os detalhes?</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Se o lead já enviou "MECHAS" e nada mais</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Oi! Tudo bem? 😊
+Vi que você se interessou pela ação de Mechas Plex aqui no Werner Coiffeur, Ipanema.
+Posso te contar os detalhes e ver um horário pra você?</div>
+      </div>
+
+      <div class="info-box success">
+        <strong>Dica:</strong>
+        <p>Use o nome do lead se ele aparecer no perfil do WhatsApp. Personalização faz diferença.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 3. DETALHES + AGENDAMENTO ═══════ -->
+  <div class="section" id="sec-detalhes">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">3</div>
+      <div class="section-title">Detalhes + Agendamento</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="script-card">
+        <div class="script-label">Apresentação do serviço</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">O serviço inclui:
+
+✓ Mechas com tecnologia Plex (protege o fio durante todo o procedimento)
+✓ Finalização completa
+
+Você sai com cor, movimento e cabelo saudável.
+
+O valor normal é R$ 1.460, e nessa ação está por R$ 750.
+Válido de 7 a 15 de agosto, com a equipe do Marcio Guadagno aqui no Werner Coiffeur, Ipanema.
+
+Temos poucas vagas. Quer que eu veja um horário pra você?</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Quando a cliente disser sim — oferecer horários</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Ótimo, [nome]! 😊
+Qual dia fica melhor pra você entre 7 e 15 de agosto?
+E você prefere manhã ou tarde?</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Confirmando o horário escolhido</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Perfeito! Vou reservar pra você:
+
+📅 [dia da semana], [data]
+🕐 [horário]
+📍 Werner Coiffeur — Galeria Astoria, loja 116, R. Visc. de Pirajá, 595, Ipanema
+
+Serviço: Mechas Plex + Finalização
+Equipe: Marcio Guadagno
+Valor: R$ 750
+
+Confirma pra mim?</div>
+      </div>
+
+      <div class="info-box">
+        <strong>Sem sinal/depósito.</strong>
+        <p>Não pedimos nenhum pagamento antecipado. Só agendar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 4. CONFIRMAÇÃO ═══════ -->
+  <div class="section" id="sec-confirmacao">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">4</div>
+      <div class="section-title">Confirmação</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="script-card">
+        <div class="script-label">Mensagem de confirmação (após a cliente confirmar)</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Agendado, [nome]! 😊
+
+Anota aí:
+
+📅 [dia da semana], [data] às [horário]
+📍 Werner Coiffeur — Galeria Astoria, loja 116
+R. Visc. de Pirajá, 595 — Ipanema, RJ
+
+Serviço: Mechas Plex + Finalização (equipe Marcio Guadagno)
+Valor: R$ 750 (pagamento no dia)
+
+Pode vir com o cabelo como está no dia a dia, sem precisar lavar antes.
+Te mando um lembrete na véspera! Qualquer dúvida é só me chamar aqui. 💛</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 5. PÓS-AGENDAMENTO ═══════ -->
+  <div class="section" id="sec-pos">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">5</div>
+      <div class="section-title">Pós-agendamento</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="script-card">
+        <div class="script-label">Lembrete — 1 dia antes</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Oi, [nome]! Passando pra lembrar que amanhã é o dia das suas Mechas Plex! 😊
+
+📅 [dia da semana], [data] às [horário]
+📍 Werner Coiffeur — Galeria Astoria, loja 116, R. Visc. de Pirajá, 595, Ipanema
+
+Nos vemos amanhã! Qualquer coisa me avisa por aqui.</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Lembrete — no dia</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Bom dia, [nome]! Hoje é o dia! 😊
+Te esperamos às [horário] no Werner Coiffeur, Ipanema.
+Até já! 💛</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Reagendamento (cliente pede para trocar)</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Sem problema, [nome]! Vamos achar outro horário.
+Lembrando que a ação vai até 15 de agosto. Qual outra data e horário ficam bons pra você?</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Cancelamento</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Entendo, [nome]. Sem problema!
+Se mudar de ideia até o dia 15 de agosto, a condição ainda vale. É só me chamar aqui. 😊</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 6. OBJEÇÕES ═══════ -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">6</div>
+      <div class="section-title">Objeções</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="objection-card">
+        <div class="objection-q">"Tá caro"</div>
+        <div class="objection-a">
+          <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+          <div class="script-text">Entendo! O valor normal desse serviço é R$ 1.460. Nessa ação está por R$ 750 — quase metade do preço.
+A tecnologia Plex protege o fio durante todo o procedimento, então você sai com cor bonita e cabelo saudável. E o atendimento é com a equipe do Marcio Guadagno, que é referência em mechas.
+Essa condição é só até 15 de agosto. Quer que eu veja um horário pra você?</div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="objection-q">"Vou pensar"</div>
+        <div class="objection-a">
+          <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+          <div class="script-text">Claro, [nome], fica à vontade! 😊
+Só te conto que a ação vai até dia 15 de agosto e temos poucas vagas. Se decidir, me chama aqui que eu encaixo você rapidinho.</div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="objection-q">"Quanto tempo dura o procedimento?"</div>
+        <div class="objection-a">
+          <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+          <div class="script-text">O procedimento de Mechas Plex + Finalização leva em média de 3 a 4 horas, dependendo do cabelo. A equipe do Marcio cuida de tudo com calma pra garantir o melhor resultado.</div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="objection-q">"Posso fazer com megahair?"</div>
+        <div class="objection-a">
+          <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+          <div class="script-text">Pode sim! Não tem restrição pra quem usa megahair. A equipe do Marcio avalia o cabelo no dia e faz o procedimento normalmente. 😊</div>
+        </div>
+      </div>
+
+      <div class="objection-card">
+        <div class="objection-q">"Posso pagar parcelado?"</div>
+        <div class="objection-a">
+          <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+          <div class="script-text">O pagamento é feito direto no salão no dia do atendimento. Aceita cartão de crédito, débito e Pix. No cartão de crédito dá pra parcelar — as condições de parcelamento você confirma direto no salão, tá bom?
+Quer que eu reserve um horário pra você?</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════ 7. FOLLOW-UP ═══════ -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">7</div>
+      <div class="section-title">Follow-up</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;">Se a cliente não respondeu, siga essa sequência. Não insista além do 3o contato.</p>
+
+      <div class="script-card">
+        <div class="script-label">Follow-up 1 — 2 horas depois</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Oi, [nome]! Vi que você se interessou pelas Mechas Plex aqui no Werner Coiffeur. 😊
+Quer que eu te passe os detalhes e veja um horário?</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Follow-up 2 — 24 horas depois</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Oi, [nome]! Passando de novo por aqui. 😊
+A ação de Mechas Plex + Finalização por R$ 750 vai até 15 de agosto. Se quiser agendar, me chama que eu encaixo você!</div>
+      </div>
+
+      <div class="script-card">
+        <div class="script-label">Follow-up 3 — 3 dias depois (último)</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Oi, [nome]! Última mensagem sobre a ação de Mechas Plex.
+As vagas estão acabando e a condição é só até 15 de agosto. Se tiver interesse, é só me chamar aqui.
+De qualquer forma, estamos à disposição! 😊</div>
+      </div>
+
+      <div class="info-box warning">
+        <strong>Após o 3o follow-up: pare.</strong>
+        <p>Se a cliente não respondeu em 3 dias, não envie mais mensagens. Respeite o tempo dela.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ 8. UTILIDADES ═══════ -->
+  <div class="section">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon">8</div>
+      <div class="section-title">Utilidades</div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="script-card">
+        <div class="script-label">Resposta automática sugerida (status do WhatsApp)</div>
+        <button class="copy-btn" onclick="copyScript(this)">Copiar</button>
+        <div class="script-text">Oi! Obrigada pela mensagem. 😊 Vou te responder em alguns minutinhos! Se você veio pela ação de Mechas Plex, já estou preparando os detalhes pra você.</div>
+      </div>
+
+      <h3 style="font-size:0.9rem; font-weight:700; margin:1.5rem 0 0.75rem; color:var(--accent-light);">Regras de ouro</h3>
+
+      <div class="rule-card">
+        <div class="rule-icon">⚡</div>
+        <div>
+          <strong>Responda em até 5 minutos</strong>
+          <span>O lead acabou de sair do anúncio. A intenção esfria rápido.</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">👤</div>
+        <div>
+          <strong>Use o nome da cliente</strong>
+          <span>Olhe o perfil do WhatsApp. Personalização gera conexão imediata.</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">🔥</div>
+        <div>
+          <strong>Mantenha a escassez real</strong>
+          <span>"Poucas vagas" e "até 15 de agosto" — use, mas não exagere. Nunca invente urgência.</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">🚫</div>
+        <div>
+          <strong>Não negocie o preço</strong>
+          <span>R$ 750 já é a condição especial. Não dê desconto adicional. Se insistir, reforce o valor original de R$ 1.460.</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">📋</div>
+        <div>
+          <strong>Siga a ordem de apresentação</strong>
+          <span>Primeiro acolha, depois apresente o serviço, depois o preço, depois os horários. Não pule etapas.</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-icon">🏢</div>
+        <div>
+          <strong>Sempre diga "equipe do Marcio Guadagno"</strong>
+          <span>O atendimento é com a equipe, não com o Marcio pessoalmente. Não prometa que será ele.</span>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.9rem; font-weight:700; margin:1.5rem 0 0.75rem; color:var(--accent-light);">Informações rápidas</h3>
+
+      <div class="info-box">
+        <strong>Endereço:</strong>
+        <p>Werner Coiffeur — Galeria Astoria, loja 116, R. Visc. de Pirajá, 595, Ipanema, RJ</p>
+      </div>
+      <div class="info-box">
+        <strong>Serviço:</strong>
+        <p>Mechas Plex + Finalização</p>
+      </div>
+      <div class="info-box">
+        <strong>Preço:</strong>
+        <p>De R$ 1.460 por R$ 750</p>
+      </div>
+      <div class="info-box">
+        <strong>Período:</strong>
+        <p>7 a 15 de agosto de 2026</p>
+      </div>
+      <div class="info-box">
+        <strong>Equipe:</strong>
+        <p>Equipe do Marcio Guadagno (não o Marcio pessoalmente)</p>
+      </div>
+      <div class="info-box">
+        <strong>Sinal/depósito:</strong>
+        <p>Não cobra. Pagamento no dia do atendimento.</p>
+      </div>
+      <div class="info-box">
+        <strong>Megahair:</strong>
+        <p>Sem restrição. Pode fazer normalmente.</p>
+      </div>
+      <div class="info-box">
+        <strong>Pagamento:</strong>
+        <p>Cartão (crédito/débito), Pix. Parcelamento conforme condições do salão.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="site-footer">
+  Equipe Marcio Guadagno · Werner Coiffeur · Avantis · Agosto 2026
+</footer>
+
+<!-- ═══════ JAVASCRIPT ═══════ -->
+<script>
+  // Toggle accordion sections
+  function toggleSection(header) {
+    const body = header.nextElementSibling;
+    header.classList.toggle('open');
+    body.classList.toggle('open');
+  }
+
+  // Copy script text to clipboard
+  function copyScript(btn) {
+    const card = btn.closest('.script-card') || btn.closest('.objection-a');
+    const text = card.querySelector('.script-text').textContent.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      // Fallback for older browsers
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // Pipeline stage click — scroll to section and open it
+  document.querySelectorAll('.pipeline-stage').forEach(stage => {
+    stage.addEventListener('click', () => {
+      document.querySelectorAll('.pipeline-stage').forEach(s => s.classList.remove('active'));
+      stage.classList.add('active');
+      const target = document.getElementById(stage.dataset.target);
+      if (target) {
+        const header = target.querySelector('.section-header');
+        if (header && !header.classList.contains('open')) {
+          toggleSection(header);
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Update pipeline highlight on scroll
+  const sectionIds = ['sec-contato', 'sec-detalhes', 'sec-confirmacao', 'sec-pos'];
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + 200;
+    let activeId = sectionIds[0];
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollPos) {
+        activeId = id;
+      }
+    });
+    document.querySelectorAll('.pipeline-stage').forEach(s => {
+      s.classList.toggle('active', s.dataset.target === activeId);
+    });
+  });
+</script>
+</body>
+</html>
